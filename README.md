@@ -39,7 +39,7 @@ Both facts reference dim_customer, dim_restaurant, dim_driver, dim_date and dim_
 | [Tests](tests) | Three SQL assertions and descriptions |
 | [Analyses](analyses) | Monthly cuisine ranks, running annual revenue and Salads growth |
 | [Execution evidence](screenshots/screenshots) | Original dbt runs, queries and reconciliation screenshots |
-| [Tableau evidence](docs) | Relationships, dashboard and three filter examples |
+| [Tableau evidence](overview.webp) | Relationships, dashboard and three filter examples |
 
 [View the original dbt lineage graph](screenshots/screenshots/01_dbt_dag.png).
 
@@ -166,7 +166,7 @@ The dashboard is provided as screenshots. The live BigQuery connection uses the 
 | dim_driver | driver_key | Driver attributes available for further analysis |
 | dim_order_context | order_context_key | Order status and payment attributes |
 
-![Figure 1. Tableau relationships between the order fact and five dimensions](docs/schema.webp)
+![Figure 1. Tableau relationships between the order fact and five dimensions](schema.webp)
 
 ### Measures and views
 
@@ -183,7 +183,7 @@ Create four text worksheets using the first four expressions below. The warehous
 
 Use customer city, restaurant cuisine and order month as shared filters. Use year and month together to keep January 2024 and January 2025 distinct. Place the four KPIs above the two charts and the customer table below them.
 
-![Figure 2. All cuisines, cities and months](docs/overview.webp)
+![Figure 2. All cuisines, cities and months](overview.webp)
 
 | Business question | Tableau view | Finding |
 |---|---|---|
@@ -202,7 +202,7 @@ Clear all filters, then select salads under Cuisine while leaving city and month
 | All | $161,084.47 | $86,168.20 | $74,916.27 | 46.51% |
 | Salads | $22,135.85 | $9,998.45 | $12,137.40 | 54.83% |
 
-![Figure 3. Salads filter applied across all dashboard views](docs/salads.webp)
+![Figure 3. Salads filter applied across all dashboard views](salads.webp)
 
 The flagged share for Salads exceeds the overall share by 8.32 percentage points. Ana Stone leads the filtered table with one delivery worth $2,211.66. The entire amount is flagged, so adjusted AOV is $0.00. This illustrates why the order count and the flagged amount should accompany customer rankings.
 
@@ -215,11 +215,11 @@ Reset all controls to All between selections. Both selections changed the KPI ca
 | August 2024 | $19,607.49 | $7,545.33 | $12,062.16 | 61.52% |
 | Austin customers | $40,606.15 | $16,628.35 | $23,977.80 | 59.05% |
 
-![Figure 4. August selection and single-month marks](docs/august.webp)
+![Figure 4. August selection and single-month marks](august.webp)
 
 August occurs only once in this export. The two dots represent one observation per revenue measure. The screenshot shows only the month name. For year-specific comparisons, filter on DATETRUNC('month', [Full Date]) as a discrete exact date formatted MMM yyyy. Verify that January 2024 and January 2025 appear separately.
 
-![Figure 5. Austin customers across all cuisines and dates](docs/austin.webp)
+![Figure 5. Austin customers across all cuisines and dates](austin.webp)
 
 Austin’s flagged share exceeds the overall share by 12.54 percentage points. Review the flagged orders before using recorded spending to allocate local promotions. The Austin total reflects customer city, irrespective of restaurant location.
 
